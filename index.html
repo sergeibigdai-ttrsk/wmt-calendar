@@ -187,11 +187,26 @@ const tasks=[
 ];
 const key='corporate-advent-2026';let completed=JSON.parse(localStorage.getItem(key)||'[]');let current=0;
 const grid=document.getElementById('grid'),modal=document.getElementById('modal'),date=document.getElementById('modalDate'),task=document.getElementById('task'),duration=document.getElementById('duration');
-const formatDate = index => String(index + 7).padStart(2, '0') + '.12';
+const novosibirskDate = new Intl.DateTimeFormat('sv-SE', {
+  timeZone: 'Asia/Novosibirsk',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit'
+});
+const calendarDay = index => String(index + 7).padStart(2, '0');
+const formatDate = index => calendarDay(index) + '.12';
 function render(){grid.innerHTML=tasks.map((_,i)=>`<button class="door ${completed.includes(i)?'opened':''}" data-i="${i}" aria-label="${formatDate(i)}. ${tasks[i][0]}${completed.includes(i) ? ' (выполнено)' : ''}"><span class="number">${formatDate(i)}</span><span class="corner" aria-hidden="true">${completed.includes(i) ? '✓' : '✦'}</span><span class="hint">Открыть задание</span></button>`).join('');document.querySelectorAll('.door').forEach(x=>x.addEventListener('click',()=>open(+x.dataset.i)));document.getElementById('progressText').textContent=`${completed.length} из ${tasks.length}`;document.getElementById('bar').style.width=(completed.length/tasks.length*100)+'%'}
-function open(i){current=i;date.textContent=formatDate(i);task.textContent=tasks[i][1];duration.textContent=tasks[i][2];document.getElementById('done').textContent=completed.includes(i)?'Снять отметку':'Отметить выполненным';modal.classList.add('show');document.body.style.overflow='hidden'}
+function open(i) {
+  const cardDate = '2026-12-' + calendarDay(i);
+  if (cardDate < novosibirskDate.format(new Date())) {
+    window.alert('Пока рано');
+    return;
+  }
+  showTask(i);
+}
+function showTask(i){current=i;date.textContent=formatDate(i);task.textContent=tasks[i][1];duration.textContent=tasks[i][2];document.getElementById('done').textContent=completed.includes(i)?'Снять отметку':'Отметить выполненным';modal.classList.add('show');document.body.style.overflow='hidden'}
 function close(){modal.classList.remove('show');document.body.style.overflow=''}
-document.getElementById('close').onclick=close;modal.addEventListener('click',e=>{if(e.target===modal)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.getElementById('done').onclick=()=>{completed=completed.includes(current)?completed.filter(x=>x!==current):[...completed,current];localStorage.setItem(key,JSON.stringify(completed));render();open(current)};document.getElementById('next').onclick=()=>open((current+1)%tasks.length);render();
+document.getElementById('close').onclick=close;modal.addEventListener('click',e=>{if(e.target===modal)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.getElementById('done').onclick=()=>{completed=completed.includes(current)?completed.filter(x=>x!==current):[...completed,current];localStorage.setItem(key,JSON.stringify(completed));render();showTask(current)};document.getElementById('next').onclick=()=>open((current+1)%tasks.length);render();
 </script>
 </body>
 </html>
