@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Корпоративный адвент-календарь</title>
+<style>
+:root{--bg:#071629;--card:#102b48;--card2:#163b5d;--gold:#f7c85c;--ice:#dff6ff;--muted:#a9c5d9;--red:#ef6a65;--green:#55c7a4}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ice);background:radial-gradient(circle at 50% -10%,#23527d 0,#0c2946 36%,var(--bg) 75%);overflow-x:hidden}
+body{position:relative}.scene{min-height:100vh;position:relative;isolation:isolate}.scene:before{content:"";position:fixed;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(10,39,70,.15),rgba(3,13,27,.8)),repeating-linear-gradient(120deg,transparent 0 90px,rgba(255,255,255,.025) 91px 92px)}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden}.flake{position:absolute;top:-12px;color:#fff;opacity:.72;animation:fall linear infinite}.flake:nth-child(1){left:4%;animation-duration:12s;font-size:20px}.flake:nth-child(2){left:12%;animation-duration:17s;animation-delay:-5s;font-size:13px}.flake:nth-child(3){left:21%;animation-duration:11s;animation-delay:-2s}.flake:nth-child(4){left:31%;animation-duration:19s;animation-delay:-8s;font-size:18px}.flake:nth-child(5){left:44%;animation-duration:14s;animation-delay:-3s}.flake:nth-child(6){left:56%;animation-duration:16s;animation-delay:-10s;font-size:18px}.flake:nth-child(7){left:69%;animation-duration:12s;animation-delay:-7s}.flake:nth-child(8){left:78%;animation-duration:20s;animation-delay:-4s;font-size:16px}.flake:nth-child(9){left:88%;animation-duration:13s;animation-delay:-1s}.flake:nth-child(10){left:96%;animation-duration:18s;animation-delay:-11s;font-size:19px}@keyframes fall{to{transform:translate3d(40px,110vh,0) rotate(360deg)}}
+.top{max-width:1120px;margin:auto;padding:46px 22px 22px;text-align:center}.eyebrow{color:var(--gold);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px}.top h1{margin:10px auto 8px;font-size:clamp(30px,6vw,64px);line-height:1.02;letter-spacing:-.04em;text-shadow:0 6px 30px rgba(0,0,0,.32)}.top p{max-width:650px;margin:0 auto;color:var(--muted);font-size:16px;line-height:1.55}.progress{margin:20px auto 0;max-width:430px}.progress-row{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:7px}.track{height:8px;border-radius:99px;background:#193b5a;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--gold),#fff0a9);border-radius:inherit;transition:width .5s ease}
+.grid{max-width:1120px;margin:16px auto 35px;padding:0 22px;display:grid;grid-template-columns:repeat(6,1fr);gap:14px}.door{border:1px solid rgba(211,241,255,.16);min-height:135px;border-radius:18px;padding:15px;position:relative;cursor:pointer;color:var(--ice);background:linear-gradient(145deg,rgba(31,77,113,.95),rgba(13,40,66,.95));box-shadow:0 12px 22px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.11);transition:transform .2s,box-shadow .2s,border-color .2s;overflow:hidden}.door:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 25%,rgba(255,255,255,.08) 50%,transparent 75%);transform:translateX(-130%);transition:transform .55s}.door:hover{transform:translateY(-5px) rotate(-.5deg);border-color:rgba(247,200,92,.8);box-shadow:0 16px 30px rgba(0,0,0,.28),0 0 24px rgba(247,200,92,.15)}.door:hover:before{transform:translateX(130%)}.door .number{font-size:30px;font-weight:800;color:var(--gold);line-height:1}.door .label{display:block;margin-top:14px;font-weight:700;font-size:14px}.door .hint{display:block;margin-top:5px;font-size:11px;line-height:1.35;color:var(--muted)}.door.opened{background:linear-gradient(145deg,rgba(24,92,81,.95),rgba(12,51,56,.95));border-color:rgba(85,199,164,.46)}.door.opened .number{color:var(--green)}.check{position:absolute;right:13px;top:12px;color:var(--green);font-size:18px}.footer{max-width:1120px;margin:auto;padding:0 22px 34px;text-align:center;color:#7896ad;font-size:12px}.tip{display:inline-block;margin-top:8px;color:var(--muted)}
+.modal{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(2,10,20,.72);backdrop-filter:blur(7px)}.modal.show{display:flex;animation:fade .18s ease}@keyframes fade{from{opacity:0}to{opacity:1}}.dialog{width:min(560px,100%);position:relative;border:1px solid rgba(247,200,92,.45);border-radius:25px;background:linear-gradient(145deg,#173e60,#0c243e);box-shadow:0 25px 80px rgba(0,0,0,.5);padding:30px 30px 26px;animation:pop .25s ease}@keyframes pop{from{transform:scale(.92) translateY(10px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}.close{position:absolute;right:14px;top:12px;border:0;background:transparent;color:var(--muted);font-size:28px;cursor:pointer}.modal-kicker{color:var(--gold);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:800}.dialog h2{font-size:32px;margin:8px 0 12px}.task{font-size:19px;line-height:1.48;margin:0 0 22px;color:#fff}.meta{display:flex;gap:10px;flex-wrap:wrap}.pill{background:rgba(255,255,255,.08);color:var(--muted);padding:7px 10px;border-radius:999px;font-size:12px}.actions{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}.btn{border:0;border-radius:12px;padding:12px 16px;font-weight:800;cursor:pointer;color:#13253b;background:var(--gold);transition:filter .2s,transform .2s}.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}.btn.secondary{background:rgba(255,255,255,.09);color:var(--ice)}
+@media(max-width:800px){.grid{grid-template-columns:repeat(4,1fr);gap:10px}.door{min-height:125px;padding:12px}.door .number{font-size:26px}.door .label{font-size:12px;margin-top:10px}}@media(max-width:500px){.top{padding-top:32px}.grid{grid-template-columns:repeat(3,1fr);padding:0 13px}.door{min-height:115px;border-radius:14px}.door .hint{display:none}.dialog{padding:26px 20px}.dialog h2{font-size:27px}.task{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="scene">
+<div class="snow" aria-hidden="true"><span class="flake">❄</span><span class="flake">•</span><span class="flake">❄</span><span class="flake">•</span><span class="flake">❄</span><span class="flake">•</span><span class="flake">❄</span><span class="flake">•</span><span class="flake">❄</span><span class="flake">•</span></div>
+<header class="top"><div class="eyebrow">Командный декабрь · 2026</div><h1>Корпоративный адвент-календарь</h1><p>Открывайте по одному окошку, выполняйте короткие задания и создавайте праздничное настроение всей командой.</p><div class="progress"><div class="progress-row"><span>Прогресс команды</span><span id="progressText">0 из 24</span></div><div class="track"><div class="bar" id="bar"></div></div></div></header>
+<main class="grid" id="grid" aria-label="Окошки адвент-календаря"></main>
+<footer class="footer">Сделано для команды с теплом и без затрат<br><span class="tip">Нажмите на любое окошко, чтобы открыть задание</span></footer>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalDate"><div class="dialog"><button class="close" id="close" aria-label="Закрыть">×</button><div class="modal-kicker">Окошко календаря</div><h2 id="modalDate"></h2><p class="task" id="task"></p><div class="meta"><span class="pill" id="duration"></span><span class="pill">Можно выполнить онлайн</span></div><div class="actions"><button class="btn" id="done">Отметить выполненным</button><button class="btn secondary" id="next">Следующее задание</button></div></div></div>
+<script>
+const tasks=[
+['Тёплое знакомство','Напишите в общем чате один неожиданный факт о себе, который поможет коллегам узнать вас лучше.','3 мин'],
+['Комплимент коллеге','Отправьте персональный комплимент человеку, чью работу вы цените.','2 мин'],
+['Музыкальная пауза','Поделитесь песней, которая создаёт у вас праздничное настроение.','3 мин'],
+['Фото дня','Сделайте зимнее фото по дороге или у рабочего места и покажите его команде.','5 мин'],
+['Спасибо за помощь','Поблагодарите коллегу за помощь в этом году — лично или в общем чате.','2 мин'],
+['Зимний мем','Найдите или создайте добрый мем про рабочие будни декабря.','5 мин'],
+['Угадай коллегу','Опишите привычку коллеги, не называя имени. Пусть команда угадает.','5 мин'],
+['Микро-перерыв','Сделайте минутную разминку и предложите повторить её команде.','2 мин'],
+['Плейлист команды','Добавьте одну песню в общий плейлист и объясните свой выбор.','4 мин'],
+['Доброе пожелание','Напишите команде пожелание на оставшуюся часть месяца.','2 мин'],
+['Рабочий лайфхак','Поделитесь одним приёмом, который экономит ваше время.','4 мин'],
+['Цвет дня','Выберите цвет дня и добавьте его в свой статус, фон или одежду.','3 мин'],
+['История года','Расскажите о самом забавном рабочем моменте этого года.','5 мин'],
+['Три слова','Опишите сегодняшний день тремя словами.','1 мин'],
+['Виртуальный тост','Поднимите кружку чая или кофе за команду и напишите короткий тост.','2 мин'],
+['Поменяйтесь ролями','Представьте, что вы на один день меняетесь задачами с коллегой. Что бы попробовали?','5 мин'],
+['Зимняя загадка','Придумайте короткую загадку на зимнюю тему.','5 мин'],
+['Без встреч','Выделите 20 минут без уведомлений для спокойной работы или отдыха.','20 мин'],
+['Секретный талант','Расскажите о навыке, который редко используете в работе.','3 мин'],
+['План мечты','Назовите одну маленькую цель, которую хочется реализовать в новом году.','3 мин'],
+['Вдохновляющая цитата','Поделитесь цитатой или фразой, которая помогает вам двигаться вперёд.','3 мин'],
+['Командная благодарность','Назовите три вещи, за которые вы благодарны команде.','4 мин'],
+['Праздничный фон','Поставьте на день зимний фон или заставку и покажите её коллегам.','3 мин'],
+['Финальный сюрприз','Напишите команде самое тёплое пожелание и выберите любимое задание календаря.','5 мин']
+];
+const key='corporate-advent-2026';let completed=JSON.parse(localStorage.getItem(key)||'[]');let current=0;
+const grid=document.getElementById('grid'),modal=document.getElementById('modal'),date=document.getElementById('modalDate'),task=document.getElementById('task'),duration=document.getElementById('duration');
+function render(){grid.innerHTML=tasks.map((t,i)=>`<button class="door ${completed.includes(i)?'opened':''}" data-i="${i}"><span class="number">${String(i+1).padStart(2,'0')}</span>${completed.includes(i)?'<span class="check">✓</span>':''}<span class="label">${t[0]}</span><span class="hint">Нажмите, чтобы открыть</span></button>`).join('');document.querySelectorAll('.door').forEach(x=>x.addEventListener('click',()=>open(+x.dataset.i)));document.getElementById('progressText').textContent=`${completed.length} из ${tasks.length}`;document.getElementById('bar').style.width=(completed.length/tasks.length*100)+'%'}
+function open(i){current=i;date.textContent='День '+(i+1);task.textContent=tasks[i][1];duration.textContent=tasks[i][2];document.getElementById('done').textContent=completed.includes(i)?'Снять отметку':'Отметить выполненным';modal.classList.add('show');document.body.style.overflow='hidden'}
+function close(){modal.classList.remove('show');document.body.style.overflow=''}
+document.getElementById('close').onclick=close;modal.addEventListener('click',e=>{if(e.target===modal)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.getElementById('done').onclick=()=>{completed=completed.includes(current)?completed.filter(x=>x!==current):[...completed,current];localStorage.setItem(key,JSON.stringify(completed));render();open(current)};document.getElementById('next').onclick=()=>open((current+1)%tasks.length);render();
+</script>
+</body>
+</html>
